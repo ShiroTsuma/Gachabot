@@ -12,7 +12,7 @@
             Last source check
             @if (_lastCheckedUtc is { } checkedAt)
             {
-                <time datetime="@checkedAt.ToString("O")" data-relative-time>@checkedAt.ToUniversalTime().ToString("dd MMM yyyy, HH:mm 'UTC'")</time>
+                <time datetime="@checkedAt.ToString("O")" data-relative-time data-label="@checkedAt.ToUniversalTime().ToString("dd MMM yyyy, HH:mm 'UTC'")"></time>
             }
             else
             {

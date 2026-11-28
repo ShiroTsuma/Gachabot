@@ -19,7 +19,8 @@ if (typeof document !== 'undefined') {
             if (relative === null) return;
             const date = new Date(element.dateTime);
             const text = `${format.format(date)} (${relative})`;
-            if (element.textContent !== text) element.textContent = text;
+            // Blazor owns the element's child nodes; replacing them breaks its render batches.
+            if (element.dataset.label !== text) element.dataset.label = text;
             element.title = date.toLocaleString('en-GB', { timeZoneName: 'short' });
         });
     }
